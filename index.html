@@ -906,7 +906,7 @@ function report(){
  return t.join('\n');
 }
 window.setIncludePrivateReport=checked=>{try{localStorage.setItem('my_sport_include_private_report',checked?'yes':'no')}catch(e){alert('Не удалось сохранить настройку')}};
-window.copyReport=async()=>{let text=report();try{await navigator.clipboard.writeText(text);alert('Отчёт скопирован. Вставь его в чат ChatGPT.')}catch(e){let x=document.createElement('textarea');x.value=text;document.body.appendChild(x);x.select();try{document.execCommand('copy');alert('Отчёт скопирован')}catch(e){prompt('Скопируй отчёт:',text)}x.remove()}};
+window.copyReport=async()=>{let text=report();try{await navigator.clipboard.writeText(text);alert('Отчёт скопирован. Вставь его в чат ChatGPT.')}catch(e){let x=document.createElement('textarea');x.value=text;document.body.appendChild(x);x.select();let copied=false;try{copied=document.execCommand('copy')}catch(e){}x.remove();if(copied)alert('Отчёт скопирован');else prompt('Скопируй отчёт:',text)}};
 window.sendChatGPT=async()=>{
   const txt=report();
   let copied=false;
